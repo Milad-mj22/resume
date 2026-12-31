@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ c.title }}{% endblock %}</title>
   <meta name="description" content="{% block desc %}{{ c.hero.text }}{% endblock %}">
+  {% if seo %}
+  <link rel="canonical" href="{{ seo.canonical }}">
+  {% for hreflang, href in seo.alternates %}<link rel="alternate" hreflang="{{ hreflang }}" href="{{ href }}">
+  {% endfor %}
+  {% if seo.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  {% if seo.schema %}<script type="application/ld+json">{{ seo.schema }}</script>{% endif %}
+  {% endif %}
   <meta name="theme-color" content="#0b0506">
   <link rel="icon" href="{% static 'portfolio/img/logo.svg' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">

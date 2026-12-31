@@ -1,9 +1,12 @@
 from django.urls import path
-from . import views
+from . import seo, views
 
 app_name = "portfolio"
 
 urlpatterns = [
+    path("robots.txt", seo.robots_txt, name="robots"),
+    path("sitemap.xml", seo.sitemap_xml, name="sitemap"),
+    path("llms.txt", seo.llms_txt, name="llms"),
     path("", views.root_redirect, name="root"),
     path("contact/", views.contact, name="contact"),
     

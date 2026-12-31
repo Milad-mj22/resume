@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -80,3 +81,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 
 SITE_THEME = "ocean"
+
+# Canonical public origin for crawler metadata (override on another domain).
+SEO_SITE_ORIGIN = os.environ.get("SEO_SITE_ORIGIN", "https://mykaman.ir")

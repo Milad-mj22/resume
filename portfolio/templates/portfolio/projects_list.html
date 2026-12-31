@@ -1,5 +1,7 @@
 {% extends "portfolio/base.html" %}
 {% load static %}
+{% block title %}{{ c.ui.all_projects }} — {{ c.name }}{% endblock %}
+{% block desc %}{{ c.work.title }} — {{ c.name }}{% endblock %}
 {% block content %}
 <main class="page" style="padding-top: 120px;">
   <p class="eyebrow">{{ c.work.eyebrow }}</p>

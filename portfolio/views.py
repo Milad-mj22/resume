@@ -5,6 +5,7 @@ from django.views.decorators.http import require_POST
 from django.http import Http404, HttpResponse, JsonResponse
 from .content import CONTENT, DEFAULT_LANG
 from .forms import ContactForm
+from .seo import page_metadata
 from .models import Certificate, Post, Project, SiteSettings  # SiteSettings به اینجا منتقل شد
 
 
@@ -35,6 +36,7 @@ def _ctx(request, lang, url_name, **kw):
         "dir": "rtl" if lang == "fa" else "ltr",
         "site_settings": settings_obj,
         "themes": themes,
+        "seo": page_metadata(lang, url_name, kw.get("kwargs", {}), settings_obj, pdf_mode=kw.get("pdf_mode", False)),
         "url_en": reverse(url_name, kwargs={**kw.get("kwargs", {}), "lang": "en"}),
         "url_fa": reverse(url_name, kwargs={**kw.get("kwargs", {}), "lang": "fa"}),
         **{k: v for k, v in kw.items() if k != "kwargs"},
